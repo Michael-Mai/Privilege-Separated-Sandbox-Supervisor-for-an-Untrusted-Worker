@@ -1,0 +1,4 @@
+{"ts":"2026-12-17T10:25:36.434Z","event":"supervisor_start","detail":"worker=/definitely/missing timeout=10 policy=policy/worker.policy"}
+{"ts":"2026-12-17T10:25:36.435Z","event":"worker_outcome","detail":"pid=9321 status=1280 outcome=setup_error"}
+{"ts":"2026-12-17T10:26:03.029Z","event":"supervisor_start","detail":"worker=/definitely/missing timeout=10 policy=policy/worker.policy"}
+{"ts":"2026-12-17T10:26:03.030Z","event":"worker_outcome","detail":"pid=9481 status=1280 outcome=setup_error"}

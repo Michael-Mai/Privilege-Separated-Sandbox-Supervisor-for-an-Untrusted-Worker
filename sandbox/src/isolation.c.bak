@@ -1,0 +1,48 @@
+#define _GNU_SOURCE
+#include <errno.h>
+#include <fcntl.h>
+#include <sched.h>
+#include <stdio.h>
+#include <sys/mount.h>
+#include <unistd.h>
+
+static int write_file(const char *path, const char *value)
+{
+    int fd = open(path, O_WRONLY | O_CLOEXEC);
+    ssize_t n;
+
+    if (fd < 0)
+        return -1;
+    n = write(fd, value, (size_t)snprintf(NULL, 0, "%s", value));
+    close(fd);
+    return n < 0 ? -1 : 0;
+}
+
+int isolation_setup(void)
+{
+    char uid_map[64];
+    char gid_map[64];
+    uid_t host_uid = getuid();
+    gid_t host_gid = getgid();
+
+    if (unshare(CLONE_NEWUSER | CLONE_NEWNS | CLONE_NEWNET) == 0) {
+        snprintf(uid_map, sizeof uid_map, "0 %u 1\n", (unsigned)host_uid);
+        snprintf(gid_map, sizeof gid_map, "0 %u 1\n", (unsigned)host_gid);
+
+        if (write_file("/proc/self/setgroups", "deny\n") != 0)
+            return -1;
+        if (write_file("/proc/self/gid_map", gid_map) != 0)
+            return -1;
+        if (write_file("/proc/self/uid_map", uid_map) != 0)
+            return -1;
+
+        if (mount(NULL, "/", NULL, MS_REC | MS_PRIVATE, NULL) != 0)
+            return -1;
+        if (mount("tmpfs", "/tmp", "tmpfs", MS_NOSUID | MS_NODEV,
+                  "mode=1777,size=64m") != 0)
+            return -1;
+
+        return 0;
+    }
+    return -1;
+}

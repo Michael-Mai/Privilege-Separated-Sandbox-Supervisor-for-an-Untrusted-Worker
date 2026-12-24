@@ -1,0 +1,10 @@
+#ifndef CGROUP_H
+#define CGROUP_H
+
+#include <sys/types.h>
+
+int cgroup_create(pid_t pid);
+int cgroup_attach(pid_t pid);
+void cgroup_cleanup(pid_t pid);
+
+#endif

@@ -1,0 +1,6 @@
+{"ts":"2026-12-17T10:25:35.347Z","event":"supervisor_start","detail":"worker=/bin/true timeout=10 policy=policy/worker.policy"}
+{"ts":"2026-12-17T10:25:35.359Z","event":"worker_outcome","detail":"pid=9288 status=0 outcome=ok"}
+{"ts":"2026-12-17T10:26:01.943Z","event":"supervisor_start","detail":"worker=/bin/true timeout=10 policy=policy/worker.policy"}
+{"ts":"2026-12-17T10:26:01.954Z","event":"worker_outcome","detail":"pid=9452 status=0 outcome=ok"}
+{"ts":"2026-12-23T09:02:48.915Z","event":"supervisor_start","detail":"worker=/bin/true timeout=10 policy=policy/worker.policy"}
+{"ts":"2026-12-23T09:02:48.967Z","event":"worker_outcome","detail":"pid=9359 status=159 outcome=policy_denial timed_out=0 interrupted=0 setup_stage=0 setup_errno=0"}

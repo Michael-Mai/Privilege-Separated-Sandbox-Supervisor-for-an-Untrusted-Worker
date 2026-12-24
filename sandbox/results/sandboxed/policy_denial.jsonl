@@ -1,0 +1,4 @@
+{"ts":"2026-12-17T10:25:36.382Z","event":"supervisor_start","detail":"worker=/usr/bin/unshare timeout=10 policy=policy/worker.policy"}
+{"ts":"2026-12-17T10:25:36.433Z","event":"worker_outcome","detail":"pid=9307 status=159 outcome=policy_denial"}
+{"ts":"2026-12-17T10:26:02.977Z","event":"supervisor_start","detail":"worker=/usr/bin/unshare timeout=10 policy=policy/worker.policy"}
+{"ts":"2026-12-17T10:26:03.029Z","event":"worker_outcome","detail":"pid=9471 status=159 outcome=policy_denial"}

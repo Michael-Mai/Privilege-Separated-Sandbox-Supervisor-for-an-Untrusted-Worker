@@ -1,0 +1,76 @@
+#define _GNU_SOURCE
+#include <fcntl.h>
+#include <stdio.h>
+#include <string.h>
+#include <sys/stat.h>
+#include <unistd.h>
+
+#include "cgroup.h"
+
+#define CGROUP_ROOT "/sys/fs/cgroup"
+
+static void cgroup_path(char *buf, size_t cap, pid_t pid)
+{
+    snprintf(buf, cap, CGROUP_ROOT "/sandbox-%ld", (long)pid);
+}
+
+int cgroup_create(pid_t pid)
+{
+    char path[256];
+    char file[320];
+    int fd;
+
+    cgroup_path(path, sizeof path, pid);
+    if (mkdir(path, 0700) != 0)
+        return -1;
+
+    snprintf(file, sizeof file, "%s/memory.max", path);
+    fd = open(file, O_WRONLY | O_CLOEXEC);
+    if (fd >= 0) {
+        (void)write(fd, "268435456", 9);
+        close(fd);
+    }
+
+    snprintf(file, sizeof file, "%s/pids.max", path);
+    fd = open(file, O_WRONLY | O_CLOEXEC);
+    if (fd >= 0) {
+        (void)write(fd, "64", 2);
+        close(fd);
+    }
+
+    snprintf(file, sizeof file, "%s/cpu.max", path);
+    fd = open(file, O_WRONLY | O_CLOEXEC);
+    if (fd >= 0) {
+        (void)write(fd, "10000 100000", 12);
+        close(fd);
+    }
+
+    return 0;
+}
+
+int cgroup_attach(pid_t pid)
+{
+    char path[256];
+    char file[320];
+    char value[32];
+    int fd;
+    ssize_t n;
+
+    cgroup_path(path, sizeof path, pid);
+    snprintf(file, sizeof file, "%s/cgroup.procs", path);
+    fd = open(file, O_WRONLY | O_CLOEXEC);
+    if (fd < 0)
+        return -1;
+    n = snprintf(value, sizeof value, "%ld", (long)getpid());
+    if (n > 0)
+        n = write(fd, value, (size_t)n);
+    close(fd);
+    return n >= 0 ? 0 : -1;
+}
+
+void cgroup_cleanup(pid_t pid)
+{
+    char path[256];
+    cgroup_path(path, sizeof path, pid);
+    rmdir(path);
+}

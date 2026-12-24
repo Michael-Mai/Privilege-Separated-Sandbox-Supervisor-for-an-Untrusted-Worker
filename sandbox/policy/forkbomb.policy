@@ -1,0 +1,16 @@
+arch_prctl
+brk
+clock_nanosleep
+clone
+execve
+exit_group
+fstat
+getrandom
+mprotect
+prlimit64
+readlinkat
+rseq
+rt_sigprocmask
+set_robust_list
+set_tid_address
+write

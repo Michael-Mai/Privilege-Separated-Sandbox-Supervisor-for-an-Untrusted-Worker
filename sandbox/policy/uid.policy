@@ -1,0 +1,12 @@
+arch_prctl
+brk
+execve
+exit_group
+getrandom
+getuid
+mprotect
+prlimit64
+readlinkat
+rseq
+set_robust_list
+set_tid_address

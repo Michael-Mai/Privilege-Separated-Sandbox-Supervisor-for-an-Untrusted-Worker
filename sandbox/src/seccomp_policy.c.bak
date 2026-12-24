@@ -1,0 +1,59 @@
+#define _GNU_SOURCE
+#include <ctype.h>
+#include <errno.h>
+#include <seccomp.h>
+#include <stdio.h>
+#include <string.h>
+
+int seccomp_apply(const char *policy_path)
+{
+    scmp_filter_ctx ctx;
+    FILE *fp;
+    char line[256];
+
+    ctx = seccomp_init(SCMP_ACT_KILL_PROCESS);
+    if (ctx == NULL)
+        return -1;
+
+    if (seccomp_arch_add(ctx, SCMP_ARCH_NATIVE) != 0 &&
+        seccomp_arch_add(ctx, SCMP_ARCH_NATIVE) != -EEXIST)
+        goto fail;
+
+    fp = fopen(policy_path, "r");
+    if (fp == NULL)
+        goto fail;
+
+    while (fgets(line, sizeof line, fp) != NULL) {
+        char *p = line;
+        char *comment;
+        int nr;
+
+        while (isspace((unsigned char)*p))
+            p++;
+        if (*p == '\0' || *p == '#')
+            continue;
+        comment = strpbrk(p, "#\r\n");
+        if (comment != NULL)
+            *comment = '\0';
+        for (char *q = p + strlen(p); q > p && isspace((unsigned char)q[-1]); q--)
+            q[-1] = '\0';
+
+        nr = seccomp_syscall_resolve_name(p);
+        if (nr == __NR_SCMP_ERROR)
+            goto close_fail;
+        if (seccomp_rule_add(ctx, SCMP_ACT_ALLOW, nr, 0) != 0)
+            goto close_fail;
+    }
+
+    fclose(fp);
+    if (seccomp_load(ctx) != 0)
+        goto fail;
+    seccomp_release(ctx);
+    return 0;
+
+close_fail:
+    fclose(fp);
+fail:
+    seccomp_release(ctx);
+    return -1;
+}

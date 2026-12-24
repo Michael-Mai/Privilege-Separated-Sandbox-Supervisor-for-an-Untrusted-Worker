@@ -1,0 +1,14 @@
+arch_prctl
+brk
+execve
+exit_group
+fstat
+getrandom
+mmap
+mprotect
+prlimit64
+readlinkat
+rseq
+set_robust_list
+set_tid_address
+write

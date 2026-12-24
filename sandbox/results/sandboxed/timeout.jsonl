@@ -1,0 +1,4 @@
+{"ts":"2026-12-17T10:25:35.372Z","event":"supervisor_start","detail":"worker=/bin/sleep timeout=1 policy=policy/worker.policy"}
+{"ts":"2026-12-17T10:25:36.381Z","event":"worker_outcome","detail":"pid=9292 status=9 outcome=timeout"}
+{"ts":"2026-12-17T10:26:01.967Z","event":"supervisor_start","detail":"worker=/bin/sleep timeout=1 policy=policy/worker.policy"}
+{"ts":"2026-12-17T10:26:02.976Z","event":"worker_outcome","detail":"pid=9456 status=9 outcome=timeout"}

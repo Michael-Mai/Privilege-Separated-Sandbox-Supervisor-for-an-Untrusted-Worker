@@ -1,0 +1,4 @@
+{"ts":"2026-12-17T10:25:35.359Z","event":"supervisor_start","detail":"worker=/bin/sh timeout=10 policy=policy/worker.policy"}
+{"ts":"2026-12-17T10:25:35.371Z","event":"worker_outcome","detail":"pid=9290 status=1792 outcome=app_failure"}
+{"ts":"2026-12-17T10:26:01.955Z","event":"supervisor_start","detail":"worker=/bin/sh timeout=10 policy=policy/worker.policy"}
+{"ts":"2026-12-17T10:26:01.966Z","event":"worker_outcome","detail":"pid=9454 status=1792 outcome=app_failure"}

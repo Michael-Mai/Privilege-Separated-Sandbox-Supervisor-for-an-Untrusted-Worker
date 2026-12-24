@@ -1,0 +1,27 @@
+#!/bin/sh
+set -u
+
+ROOT=$(CDPATH= cd -- "$(dirname "$0")/.." && pwd)
+cd "$ROOT" || exit 1
+mkdir -p results/sandboxed
+
+run_expect() {
+    expected=$1
+    name=$2
+    shift 2
+    ./sandbox -a "results/sandboxed/${name}.jsonl" "$@"
+    actual=$?
+    if [ "$actual" -ne "$expected" ]; then
+        echo "FAIL $name: expected $expected, got $actual" >&2
+        exit 1
+    fi
+    echo "PASS $name (exit $actual)"
+}
+
+run_expect 0 functional_true -- /bin/true
+run_expect 5 application_failure -- /bin/sh -c 'exit 7'
+run_expect 4 timeout -t 1 -- /bin/sleep 5
+run_expect 4 policy_denial -- /usr/bin/unshare -Urmpfi true
+run_expect 3 missing_executable -- /definitely/missing
+
+exit 0
