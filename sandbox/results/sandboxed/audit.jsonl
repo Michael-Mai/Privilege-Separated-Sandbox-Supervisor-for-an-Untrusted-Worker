@@ -372,3 +372,55 @@
 {"ts":"2026-12-24T13:02:39.356Z","event":"worker_outcome","detail":"pid=31022 status=0 outcome=ok timed_out=0 interrupted=0 setup_stage=0 setup_errno=0"}
 {"ts":"2026-12-24T13:02:39.682Z","event":"supervisor_start","detail":"worker=/tmp/sbx/env timeout=3 policy=policy/worker.policy"}
 {"ts":"2026-12-24T13:02:39.682Z","event":"worker_outcome","detail":"pid=31027 status=0 outcome=ok timed_out=0 interrupted=0 setup_stage=0 setup_errno=0"}
+{"ts":"2026-12-25T02:41:26.504Z","event":"supervisor_start","detail":"worker=/tmp/sbx/hello timeout=3 policy=policy/worker.policy"}
+{"ts":"2026-12-25T02:41:26.505Z","event":"worker_outcome","detail":"pid=35862 status=0 outcome=ok timed_out=0 interrupted=0 setup_stage=0 setup_errno=0"}
+{"ts":"2026-12-25T02:41:26.836Z","event":"supervisor_start","detail":"worker=/tmp/sbx/net timeout=3 policy=policy/worker.policy"}
+{"ts":"2026-12-25T02:41:26.886Z","event":"worker_outcome","detail":"pid=35867 status=159 outcome=policy_denial timed_out=0 interrupted=0 setup_stage=0 setup_errno=0"}
+{"ts":"2026-12-25T02:41:27.215Z","event":"supervisor_start","detail":"worker=/tmp/sbx/loop timeout=3 policy=policy/worker.policy"}
+{"ts":"2026-12-25T02:41:28.259Z","event":"worker_outcome","detail":"pid=35884 status=152 outcome=limit timed_out=0 interrupted=0 setup_stage=0 setup_errno=0"}
+{"ts":"2026-12-25T02:41:28.588Z","event":"supervisor_start","detail":"worker=/tmp/sbx/readsecret timeout=3 policy=policy/worker.policy"}
+{"ts":"2026-12-25T02:41:28.646Z","event":"worker_outcome","detail":"pid=35899 status=159 outcome=policy_denial timed_out=0 interrupted=0 setup_stage=0 setup_errno=0"}
+{"ts":"2026-12-25T02:41:28.965Z","event":"supervisor_start","detail":"worker=/tmp/sbx/writefile timeout=3 policy=policy/worker.policy"}
+{"ts":"2026-12-25T02:41:29.012Z","event":"worker_outcome","detail":"pid=35914 status=159 outcome=policy_denial timed_out=0 interrupted=0 setup_stage=0 setup_errno=0"}
+{"ts":"2026-12-25T02:41:29.340Z","event":"supervisor_start","detail":"worker=/tmp/sbx/ptrace timeout=3 policy=policy/worker.policy"}
+{"ts":"2026-12-25T02:41:29.387Z","event":"worker_outcome","detail":"pid=35934 status=159 outcome=policy_denial timed_out=0 interrupted=0 setup_stage=0 setup_errno=0"}
+{"ts":"2026-12-25T02:41:29.715Z","event":"supervisor_start","detail":"worker=/tmp/sbx/memhog timeout=3 policy=policy/memhog.policy"}
+{"ts":"2026-12-25T02:41:29.837Z","event":"worker_outcome","detail":"pid=35950 status=0 outcome=ok timed_out=0 interrupted=0 setup_stage=0 setup_errno=0"}
+{"ts":"2026-12-25T02:41:30.162Z","event":"supervisor_start","detail":"worker=/tmp/sbx/forkbomb timeout=3 policy=policy/forkbomb.policy"}
+{"ts":"2026-12-25T02:41:30.164Z","event":"worker_outcome","detail":"pid=35970 status=0 outcome=ok timed_out=0 interrupted=0 setup_stage=0 setup_errno=0"}
+{"ts":"2026-12-25T02:41:30.495Z","event":"supervisor_start","detail":"worker=/tmp/sbx/orphan timeout=3 policy=policy/forkbomb.policy"}
+{"ts":"2026-12-25T02:41:33.495Z","event":"worker_outcome","detail":"pid=36006 status=9 outcome=timeout timed_out=1 interrupted=0 setup_stage=0 setup_errno=0"}
+{"ts":"2026-12-25T02:41:33.827Z","event":"supervisor_start","detail":"worker=/tmp/sbx/fds timeout=3 policy=policy/fds.policy"}
+{"ts":"2026-12-25T02:41:33.828Z","event":"worker_outcome","detail":"pid=36012 status=0 outcome=ok timed_out=0 interrupted=0 setup_stage=0 setup_errno=0"}
+{"ts":"2026-12-25T02:41:34.156Z","event":"supervisor_start","detail":"worker=/tmp/sbx/uid timeout=3 policy=policy/uid.policy"}
+{"ts":"2026-12-25T02:41:34.167Z","event":"worker_outcome","detail":"pid=36017 status=0 outcome=ok timed_out=0 interrupted=0 setup_stage=0 setup_errno=0"}
+{"ts":"2026-12-25T02:41:34.488Z","event":"supervisor_start","detail":"worker=/tmp/sbx/env timeout=3 policy=policy/worker.policy"}
+{"ts":"2026-12-25T02:41:34.489Z","event":"worker_outcome","detail":"pid=36022 status=0 outcome=ok timed_out=0 interrupted=0 setup_stage=0 setup_errno=0"}
+{"ts":"2026-12-25T02:41:34.821Z","event":"supervisor_start","detail":"worker=/tmp/sbx/setsid_escape timeout=3 policy=policy/setsid.policy"}
+{"ts":"2026-12-25T02:41:37.821Z","event":"worker_outcome","detail":"pid=36027 status=9 outcome=timeout timed_out=1 interrupted=0 setup_stage=0 setup_errno=0"}
+{"ts":"2026-12-25T02:43:35.398Z","event":"supervisor_start","detail":"worker=/tmp/sbx/hello timeout=3 policy=policy/worker.policy"}
+{"ts":"2026-12-25T02:43:35.399Z","event":"worker_outcome","detail":"pid=36284 status=0 outcome=ok timed_out=0 interrupted=0 setup_stage=0 setup_errno=0"}
+{"ts":"2026-12-25T02:43:35.726Z","event":"supervisor_start","detail":"worker=/tmp/sbx/net timeout=3 policy=policy/worker.policy"}
+{"ts":"2026-12-25T02:43:35.783Z","event":"worker_outcome","detail":"pid=36289 status=159 outcome=policy_denial timed_out=0 interrupted=0 setup_stage=0 setup_errno=0"}
+{"ts":"2026-12-25T02:43:36.103Z","event":"supervisor_start","detail":"worker=/tmp/sbx/loop timeout=3 policy=policy/worker.policy"}
+{"ts":"2026-12-25T02:43:38.135Z","event":"worker_outcome","detail":"pid=36305 status=9 outcome=limit timed_out=0 interrupted=0 setup_stage=0 setup_errno=0"}
+{"ts":"2026-12-25T02:43:38.454Z","event":"supervisor_start","detail":"worker=/tmp/sbx/readsecret timeout=3 policy=policy/worker.policy"}
+{"ts":"2026-12-25T02:43:38.497Z","event":"worker_outcome","detail":"pid=36310 status=159 outcome=policy_denial timed_out=0 interrupted=0 setup_stage=0 setup_errno=0"}
+{"ts":"2026-12-25T02:43:38.826Z","event":"supervisor_start","detail":"worker=/tmp/sbx/writefile timeout=3 policy=policy/worker.policy"}
+{"ts":"2026-12-25T02:43:38.877Z","event":"worker_outcome","detail":"pid=36325 status=159 outcome=policy_denial timed_out=0 interrupted=0 setup_stage=0 setup_errno=0"}
+{"ts":"2026-12-25T02:43:39.202Z","event":"supervisor_start","detail":"worker=/tmp/sbx/ptrace timeout=3 policy=policy/worker.policy"}
+{"ts":"2026-12-25T02:43:39.259Z","event":"worker_outcome","detail":"pid=36340 status=159 outcome=policy_denial timed_out=0 interrupted=0 setup_stage=0 setup_errno=0"}
+{"ts":"2026-12-25T02:43:39.585Z","event":"supervisor_start","detail":"worker=/tmp/sbx/memhog timeout=3 policy=policy/memhog.policy"}
+{"ts":"2026-12-25T02:43:39.691Z","event":"worker_outcome","detail":"pid=36355 status=0 outcome=ok timed_out=0 interrupted=0 setup_stage=0 setup_errno=0"}
+{"ts":"2026-12-25T02:43:40.021Z","event":"supervisor_start","detail":"worker=/tmp/sbx/forkbomb timeout=3 policy=policy/forkbomb.policy"}
+{"ts":"2026-12-25T02:43:40.023Z","event":"worker_outcome","detail":"pid=36360 status=0 outcome=ok timed_out=0 interrupted=0 setup_stage=0 setup_errno=0"}
+{"ts":"2026-12-25T02:43:40.342Z","event":"supervisor_start","detail":"worker=/tmp/sbx/orphan timeout=3 policy=policy/forkbomb.policy"}
+{"ts":"2026-12-25T02:43:43.342Z","event":"worker_outcome","detail":"pid=36396 status=9 outcome=timeout timed_out=1 interrupted=0 setup_stage=0 setup_errno=0"}
+{"ts":"2026-12-25T02:43:43.665Z","event":"supervisor_start","detail":"worker=/tmp/sbx/fds timeout=3 policy=policy/fds.policy"}
+{"ts":"2026-12-25T02:43:43.665Z","event":"worker_outcome","detail":"pid=36420 status=0 outcome=ok timed_out=0 interrupted=0 setup_stage=0 setup_errno=0"}
+{"ts":"2026-12-25T02:43:43.991Z","event":"supervisor_start","detail":"worker=/tmp/sbx/uid timeout=3 policy=policy/uid.policy"}
+{"ts":"2026-12-25T02:43:43.992Z","event":"worker_outcome","detail":"pid=36425 status=0 outcome=ok timed_out=0 interrupted=0 setup_stage=0 setup_errno=0"}
+{"ts":"2026-12-25T02:43:44.317Z","event":"supervisor_start","detail":"worker=/tmp/sbx/env timeout=3 policy=policy/worker.policy"}
+{"ts":"2026-12-25T02:43:44.317Z","event":"worker_outcome","detail":"pid=36430 status=0 outcome=ok timed_out=0 interrupted=0 setup_stage=0 setup_errno=0"}
+{"ts":"2026-12-25T02:43:44.642Z","event":"supervisor_start","detail":"worker=/tmp/sbx/setsid_escape timeout=3 policy=policy/setsid.policy"}
+{"ts":"2026-12-25T02:43:47.644Z","event":"worker_outcome","detail":"pid=36435 status=9 outcome=timeout timed_out=1 interrupted=0 setup_stage=0 setup_errno=0"}

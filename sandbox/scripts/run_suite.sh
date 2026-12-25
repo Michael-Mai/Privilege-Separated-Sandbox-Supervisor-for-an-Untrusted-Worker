@@ -57,6 +57,7 @@ run orphan 4 policy/forkbomb.policy
 run fds 0 policy/fds.policy
 run uid 0 policy/uid.policy
 run env 0
+run setsid_escape 4 policy/setsid.policy
 
 echo
 echo "passed $pass, failed $fail"

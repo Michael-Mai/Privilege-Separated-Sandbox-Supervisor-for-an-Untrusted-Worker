@@ -3,6 +3,7 @@
 #include <fcntl.h>
 #include <linux/close_range.h>
 #include <poll.h>
+#include <sched.h>
 #include <seccomp.h>
 #include <signal.h>
 #include <sys/syscall.h>
@@ -179,7 +180,7 @@ int launch_run(const launch_config *cfg, launch_result *res)
     clock_gettime(CLOCK_MONOTONIC, &deadline);
     deadline.tv_sec += cfg->timeout_sec;
 
-    pid = fork();
+    pid = (pid_t)syscall(SYS_clone, CLONE_NEWPID | SIGCHLD, 0, 0, 0, 0);
     if (pid < 0) {
         close(errp[0]);
         close(errp[1]);
