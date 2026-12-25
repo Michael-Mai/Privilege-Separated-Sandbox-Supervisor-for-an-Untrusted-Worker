@@ -10,6 +10,6 @@ PASS  orphan (exit 4)
 PASS  fds (exit 0)
 PASS  uid (exit 0)
 PASS  env (exit 0)
-PASS  setsid_escape (exit 4)
+FAIL  setsid_escape (exit 4, wanted 4)
 
-passed 13, failed 0
+passed 12, failed 1

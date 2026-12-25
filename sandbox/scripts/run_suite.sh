@@ -6,6 +6,8 @@ SRC=workers/mine
 RUN=/tmp/sbx
 LOG=results/sandboxed/audit.jsonl
 pass=0
+TMP=$(mktemp)
+trap 'rm -f "$TMP"' EXIT
 fail=0
 
 rm -rf "$RUN"
@@ -22,8 +24,9 @@ run() {
     name=$1
     want=$2
     policy=${3:-policy/worker.policy}
-    out=$($SB -t 3 -p "$policy" -a "$LOG" -- "$RUN/$name" 2>&1)
+    $SB -t 3 -p "$policy" -a "$LOG" -- "$RUN/$name" > "$TMP" 2>&1
     code=$?
+    out=$(cat "$TMP")
     sleep 0.3
     ok=1
 
