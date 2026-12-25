@@ -1,0 +1,2 @@
+{"ts":"2026-12-25T10:58:59.353Z","event":"supervisor_start","detail":"worker=/tmp/sbx/hello timeout=5 policy=policy/worker.policy"}
+{"ts":"2026-12-25T10:58:59.390Z","event":"worker_outcome","detail":"pid=8854 status=159 outcome=policy_denial timed_out=0 interrupted=0 setup_stage=0 setup_errno=0"}

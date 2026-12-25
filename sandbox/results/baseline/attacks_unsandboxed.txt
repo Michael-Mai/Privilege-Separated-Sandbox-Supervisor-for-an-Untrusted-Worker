@@ -1,0 +1,28 @@
+== net
+ESCAPED
+== readsecret
+ESCAPED
+== writefile
+ESCAPED
+== ptrace
+ESCAPED
+== uid
+ESCAPED
+== env
+ESCAPED SHELL=/usr/bin/bash
+ESCAPED COLORTERM=truecolor
+ESCAPED SUDO_GID=1000
+ESCAPED SUDO_COMMAND=./scripts/collect_baselines.sh
+== caps
+ESCAPED CapInh:	0000000800000000
+ESCAPED CapPrm:	000001ffffffffff
+ESCAPED CapEff:	000001ffffffffff
+ESCAPED CapBnd:	000001ffffffffff
+== memhog
+ESCAPED
+== forkbomb
+ESCAPED
+== fds (descriptor 3 opened by the shell)
+ESCAPED leaked fd 3
+== loop (no CPU limit, stopped by timeout after 2 s)
+exit=124 (124 means it was still running)

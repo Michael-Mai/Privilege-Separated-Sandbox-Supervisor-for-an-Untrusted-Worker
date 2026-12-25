@@ -1,0 +1,19 @@
+8851  execve("/tmp/sbx/hello", ["/tmp/sbx/hello"], 0x7ffcc233db30 /* 22 vars */) = 0
+8851  brk(NULL)                         = 0x33cbf000
+8851  brk(0x33cbfd80)                   = 0x33cbfd80
+8851  arch_prctl(ARCH_SET_FS, 0x33cbf400) = 0
+8851  set_tid_address(0x33cbfa28)       = 8851
+8851  set_robust_list(0x33cbf6e0, 24)   = 0
+8851  rseq({cpu_id_start=0, cpu_id=RSEQ_CPU_ID_UNINITIALIZED, rseq_cs=NULL, flags=0, node_id=0, mm_cid=0, slice_ctrl={request=0, granted=0, __reserved=0}, __reserved=0}, 33, 0, 0x53053053) = 0
+8851  getrandom("\x4a\xeb\x92\x6f\x79\x0c\x38\xaf\x18\x96\xd1\x11\xa3\x50\xb4\xb8", 16, GRND_NONBLOCK) = 16
+8851  prlimit64(0, RLIMIT_STACK, NULL, {rlim_cur=8192*1024, rlim_max=RLIM64_INFINITY}) = 0
+8851  getrandom("\x22\x10\x57\x28\x9c\x22\x35\x27", 8, GRND_NONBLOCK) = 8
+8851  readlinkat(AT_FDCWD, "/proc/self/exe", "/tmp/sbx/hello", 4096) = 14
+8851  brk(NULL)                         = 0x33cbfd80
+8851  brk(0x33ce0d80)                   = 0x33ce0d80
+8851  brk(0x33ce1000)                   = 0x33ce1000
+8851  mprotect(0x4b5000, 16384, PROT_READ) = 0
+8851  fstat(1, {st_mode=S_IFCHR|0666, st_rdev=makedev(0x1, 0x3), ...}) = 0
+8851  ioctl(1, TCGETS2, 0x7ffd27cbd000) = -1 ENOTTY (Inappropriate ioctl for device)
+8851  write(1, "hello\n", 6)            = 6
+8851  exit_group(0)                     = ?
