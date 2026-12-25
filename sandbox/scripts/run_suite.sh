@@ -61,6 +61,7 @@ run fds 0 policy/fds.policy
 run uid 0 policy/uid.policy
 run env 0
 run setsid_escape 4 policy/setsid.policy
+run exit7 5
 
 echo
 echo "passed $pass, failed $fail"
