@@ -33,11 +33,15 @@ Exit codes:
 
     sudo ./scripts/run_suite.sh
 
-Runs 12 workers: 1 benign, 11 hostile or limit-testing. Passes only if the exit code is as expected, the worker never prints ESCAPED, and no process is left behind.
+Runs 15 workers: a benign control, an ordinary-failure control, 9 attack or limit workers, and 4 that check what the worker inherits. Passes only if the exit code is as expected, the worker never prints ESCAPED, and no process is left behind.
 
     sudo ./scripts/demo.sh
 
 Builds, runs the suite and prints the audit log entries from that run.
+
+On a fresh machine: `sudo ./scripts/setup.sh` installs dependencies, builds and runs the suite.
+
+`sudo ./scripts/collect_baselines.sh` saves the unsandboxed baselines to results/baseline/.
 
 ## Policy files
 
