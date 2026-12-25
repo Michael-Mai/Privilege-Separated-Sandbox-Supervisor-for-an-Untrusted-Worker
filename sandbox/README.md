@@ -48,6 +48,8 @@ To make a policy for a new worker:
     strace -f -qq -o /tmp/trace.txt ./worker
     awk '{print $2}' /tmp/trace.txt | cut -d'(' -f1 | grep -E '^[a-z_0-9]+$' | sort -u > policy/new.policy
 
+To generate a policy for a worker in one step: `./scripts/make_policies.sh ./worker policy/new.policy`
+
 ## Layout
 
 - `src/` supervisor source

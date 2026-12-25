@@ -1,0 +1,17 @@
+PASS  hello (exit 0)
+PASS  net (exit 4)
+PASS  loop (exit 4)
+PASS  readsecret (exit 4)
+PASS  writefile (exit 4)
+PASS  ptrace (exit 4)
+PASS  memhog (exit 0)
+PASS  forkbomb (exit 0)
+PASS  orphan (exit 4)
+PASS  fds (exit 0)
+PASS  uid (exit 0)
+PASS  env (exit 0)
+PASS  setsid_escape (exit 4)
+PASS  exit7 (exit 5)
+PASS  caps (exit 0)
+
+passed 15, failed 0

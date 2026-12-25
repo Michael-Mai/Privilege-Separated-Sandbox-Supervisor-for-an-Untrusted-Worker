@@ -62,6 +62,7 @@ run uid 0 policy/uid.policy
 run env 0
 run setsid_escape 4 policy/setsid.policy
 run exit7 5
+run caps 0 policy/caps.policy
 
 echo
 echo "passed $pass, failed $fail"
